@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非遗守护者 Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">非遗守护者</div>
+    <nav class="nav">
+      <a href="#home">首页</a>
+      <a href="#alerts">AI预警</a>
+      <a href="#quiz">知识闯关</a>
+      <a href="#map">守护地图</a>
+      <a href="#recorder">记录者申请</a>
+      <a href="#profile">个人中心</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section hero">
+      <div class="hero-card">
+        <p class="tag">AI发现问题 · 全民参与保护 · 区块链可追溯</p>
+        <h1>让非遗保护从“被动等待”变成“主动守护”</h1>
+        <p class="sub">
+          完成一次学习、认领一次预警、提交一次记录，点亮一张会成长的守护地图。
+        </p>
+        <a class="btn btn-primary" href="#alerts">立即开始演示</a>
+      </div>
+      <div class="kpi-grid">
+        <article>
+          <h2 id="kpi-lit">0</h2>
+          <p>已点亮地标</p>
+        </article>
+        <article>
+          <h2 id="kpi-badge">0</h2>
+          <p>获得奖牌</p>
+        </article>
+        <article>
+          <h2 id="kpi-log">0</h2>
+          <p>上链事件</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="alerts" class="section">
+      <div class="section-head">
+        <h2>AI预警卡片</h2>
+        <p>认领一个濒危线索，触发“文化抢救者”路径</p>
+      </div>
+      <div id="alerts-list" class="card-grid"></div>
+      <div id="alerts-result" class="result-box" aria-live="polite"></div>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="section-head">
+        <h2>剪纸知识闯关</h2>
+        <p>共3题，答对3题即可获得“剪纸守护者奖牌”并上链存证</p>
+      </div>
+      <form id="quiz-form" class="quiz-card">
+        <fieldset>
+          <legend>1. 剪纸最早可追溯到哪个历史时期？</legend>
+          <label><input type="radio" name="q1" value="A"> A. 西汉</label>
+          <label><input type="radio" name="q1" value="B"> B. 唐朝</label>
+          <label><input type="radio" name="q1" value="C"> C. 宋朝</label>
+        </fieldset>
+        <fieldset>
+          <legend>2. 以下哪项是剪纸常见用途？</legend>
+          <label><input type="radio" name="q2" value="A"> A. 宫廷乐谱</label>
+          <label><input type="radio" name="q2" value="B"> B. 节庆窗花装饰</label>
+          <label><input type="radio" name="q2" value="C"> C. 天文记录图</label>
+        </fieldset>
+        <fieldset>
+          <legend>3. 剪纸传承最关键的方式是？</legend>
+          <label><input type="radio" name="q3" value="A"> A. 口口相传与师徒教学</label>
+          <label><input type="radio" name="q3" value="B"> B. 完全机器生产</label>
+          <label><input type="radio" name="q3" value="C"> C. 随机互联网抓取</label>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">提交闯关</button>
+      </form>
+      <div id="quiz-result" class="result-box" aria-live="polite"></div>
+    </section>
+
+    <section id="map" class="section">
+      <div class="section-head">
+        <h2>非遗守护地图</h2>
+        <p>完成互动后地标会由灰变彩，形成你的守护轨迹</p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-board" role="img" aria-label="非遗守护地图">
+          <button id="marker-shandong" class="marker" style="top:44%;left:68%;" type="button">山东·剪纸</button>
+          <button id="marker-shaanxi" class="marker" style="top:43%;left:53%;" type="button">陕西·皮影</button>
+          <button id="marker-yunnan" class="marker" style="top:68%;left:35%;" type="button">云南·面具舞</button>
+        </div>
+      </div>
+      <p id="map-tip" class="tip"></p>
+    </section>
+
+    <section id="recorder" class="section">
+      <div class="section-head">
+        <h2>我是传承人（记录者申请）</h2>
+        <p>提交一条非遗记录，获得 AI 审核结果与存证哈希</p>
+      </div>
+      <form id="recorder-form" class="form-card">
+        <label>非遗名称
+          <input required name="heritageName" type="text" placeholder="例如：云南彝族烟盒舞">
+        </label>
+        <label>地点
+          <input required name="location" type="text" placeholder="例如：云南红河州">
+        </label>
+        <label>传承人信息
+          <input required name="inheritor" type="text" placeholder="例如：李师傅，82岁">
+        </label>
+        <label>技艺描述
+          <textarea required name="description" rows="4" placeholder="描述技艺历史、工序、现存情况"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">提交并模拟AI审核</button>
+      </form>
+      <div id="record-result" class="result-box" aria-live="polite"></div>
+    </section>
+
+    <section id="profile" class="section">
+      <div class="section-head">
+        <h2>个人中心</h2>
+        <p>查看称号、奖牌与全部上链日志</p>
+      </div>
+      <div class="profile-grid">
+        <article class="panel">
+          <h3>用户信息</h3>
+          <p id="profile-name"></p>
+          <p id="profile-region"></p>
+          <p id="profile-title"></p>
+        </article>
+        <article class="panel">
+          <h3>奖牌墙</h3>
+          <ul id="badge-list" class="list"></ul>
+        </article>
+        <article class="panel">
+          <h3>预警认领状态</h3>
+          <ul id="alert-status-list" class="list"></ul>
+        </article>
+      </div>
+      <article class="panel">
+        <h3>上链日志</h3>
+        <ul id="log-list" class="list logs"></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>非遗守护者 Demo · 离线可演示版本</p>
+    <button id="reset-btn" class="btn btn-ghost" type="button">重置演示数据</button>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
