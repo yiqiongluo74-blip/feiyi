@@ -1,7 +1,7 @@
-# 🏯 非遗守护者 · AI + 区块链全民非遗保护平台
+## 🏯 非遗守护者 · AI + 区块链全民非遗保护平台
 Let intangible cultural heritage no longer be a swan song remembered by artists, but a trend at everyone's fingertips. We hope to incorporate intangible cultural heritage into smartphones, maps, and games.
 
-# 让非遗不再是老手艺人记忆里的绝唱，而成为每个人指尖的潮流。
+## 让非遗不再是老手艺人记忆里的绝唱，而成为每个人指尖的潮流。
 
 ## 📌 项目简介
 
